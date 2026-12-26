@@ -155,7 +155,7 @@ class BasketballBettingHelper:
         log.info("[betting] Odds tracker enabled")
 
     def get_db(self):
-        return db.connect(self.db_name)
+        return db.connect()
         
     def create_tables(self):
         conn = self.get_db()
@@ -441,7 +441,7 @@ class BasketballBettingHelper:
                         game_id = None
                     if game_id:
                         try:
-                            with db.connect(self.db_name) as _conn:
+                            with db.connect() as _conn:
                                 _conn.execute(
                                     'UPDATE prediction_logs SET game_id = %s WHERE id = %s',
                                     (game_id, log_id),
